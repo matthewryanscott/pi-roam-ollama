@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "matthewryanscott.ollama",
+	"version": "0.1.0",
+	"title": "Ollama",
+	"description": "Discover chat models on the local Ollama server.",
+	"default": "off"
+}
