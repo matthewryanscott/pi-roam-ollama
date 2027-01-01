@@ -5,6 +5,12 @@
 
 Choose an Ollama chat model in the Pi Roam composer. The plugin lists installed models. It does not download them.
 
+![Pi Roam’s model picker with three Ollama models and llama3.2:3b selected](docs/model-picker.png)
+
+*Pi Roam’s mobile composer with a [sample Ollama catalog](CONTRIBUTING.md#reproduce-the-screenshot). No inference was run.*
+
+## Where do prompts go?
+
 ![Local models run on the Pi worker machine. For a cloud model, Ollama forwards the prompt off that machine.](docs/flow.svg)
 
 **Local server does not mean local inference.** Attachments can leave the machine along with the prompt. Cloud usage can incur charges. Pi shows zero cost because this plugin has no price data. For local inference, verify the model runs locally before sending a prompt.
