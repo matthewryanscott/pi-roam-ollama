@@ -2,7 +2,7 @@
 
 ## Reporting a concern
 
-GitHub private vulnerability reporting is not enabled for this repository. Do not post sensitive details in public issues, pull requests, or logs. If you need a private channel, open an issue asking the maintainer for one. Wait for confirmation before sharing details.
+[Report a vulnerability privately on GitHub](https://github.com/matthewryanscott/pi-roam-ollama/security/advisories/new). Include the affected version, the impact and steps to reproduce with synthetic data. Never include credentials or real device links. Do not post sensitive details in public issues, pull requests or logs.
 
 ## Trust boundaries
 
