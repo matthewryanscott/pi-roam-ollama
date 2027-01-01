@@ -8,4 +8,6 @@ Discovery uses `/api/tags`, `/api/show` and, when available, `/api/ps`. Only com
 
 ## Test
 
-Use Node 26.15.1 or newer. Run `npm ci --ignore-scripts` at the repository root. In this folder run `npm run check` and `npm test`. Run `OLLAMA_LIVE=1 npm test` with Ollama running and at least one chat model installed. For a local generation test with `qwen4:latest`, run `node --import @earendil-works/pi-roam/v1/testing/register smoke.mjs`.
+See [Contributing](../../CONTRIBUTING.md) for offline tests and the optional catalog check.
+
+The optional generation example sends a dummy prompt to `qwen4:latest`. Run it only after you confirm this tag points to a local model, not a cloud alias. From this folder, run `node --import @earendil-works/pi-roam/v1/testing/register smoke.mjs`.

@@ -13,5 +13,5 @@ jobs:
         with:
           node-version: '26.x'
           cache: npm
-      - run: npm ci --ignore-scripts
+      - run: npm ci --ignore-scripts --no-audit
       - run: npm run verify

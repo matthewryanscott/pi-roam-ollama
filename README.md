@@ -1,19 +1,53 @@
 # Ollama for Pi Roam
 
-Use chat models from a local Ollama server in Pi Roam. The plugin ID is `matthewryanscott.ollama`. It starts disabled.
+[![Verify](https://github.com/matthewryanscott/pi-roam-ollama/actions/workflows/ci.yml/badge.svg)](https://github.com/matthewryanscott/pi-roam-ollama/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
 
-## Install from this checkout
+Choose an Ollama chat model in the Pi Roam composer. The plugin lists installed models. It does not download them.
 
-Use Node.js 26.15.1 or later. From the repository root, run:
+**Local server does not mean local inference.** Ollama can forward prompts and attachments to a cloud model. Cloud usage can incur charges. Pi shows zero cost because this plugin has no price data. For local inference, verify the model runs locally before sending a prompt.
+
+## Install from a checkout
+
+Use Node.js 26.15.1 or newer and a running Pi Roam (`^1.12.0`, checked with 1.12.0). Install Ollama separately. The Pi server and worker must both reach the same Ollama service at `127.0.0.1` over HTTP. The default port is `11434`.
+
+From the repository root, install dependencies and check the plugin:
 
 ```sh
-npm ci --ignore-scripts
-pi-roam plugin install "$PWD" --yes
+npm ci --ignore-scripts --no-audit
+npm run verify
+```
+
+With the `pi-roam` CLI on your path, review the install prompt and enable the plugin:
+
+```sh
+pi-roam plugin install "$PWD"
 pi-roam plugin on matthewryanscott.ollama
 ```
 
-See [Ollama setup](plugins/ollama/README.md) for model discovery, network requirements, and cloud costs.
+Keep the checkout in place. The plugin starts disabled.
 
-## Verify
+## Try it
 
-After `npm ci --ignore-scripts`, run `npm run verify` at the repository root. The default tests do not require Ollama. For a live check, start Ollama with a chat model installed and run `OLLAMA_LIVE=1 npm test`.
+1. As an admin, create **Ollama** in Global or a workspace. Enter the local Ollama port.
+2. In the composer, select a verified local chat model.
+3. Send `Reply only with OK.`
+
+## Troubleshooting
+
+- **No models:** Check `ollama list` for a chat model. Embedding-only models do not appear. Use **Settings → Refresh models** after changes.
+- **Connection refused:** Check the port on both the server and worker. In separate containers, loopback addresses refer to different containers. Do not expose Ollama publicly.
+- **Stale list:** A failed refresh keeps the previous list and retries after one minute. See [discovery and context limits](plugins/ollama/README.md).
+
+## Uninstall
+
+From the same checkout, run:
+
+```sh
+pi-roam plugin off matthewryanscott.ollama
+pi-roam plugin remove "$PWD"
+```
+
+Pi retains plugin data. Removing the plugin does not remove Ollama or its models.
+
+[Contributing and CI](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE.md)
